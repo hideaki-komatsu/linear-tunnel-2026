@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>リニア中央新幹線 41区間のトンネル 2026年3月末までに掘った長さ</title>
+<style>
+:root{--ink:#1a1a1a;--sub:#5c5c5c;--line:#d9d9d9;--band:#f5f5f2;--accent:#1f4e79;
+--m-dug:#7a4f2a;--m-rest:#eadfce;--s-dug:#1f4e79;--s-rest:#cddcec;--u-dug:#6b6b6b;--u-rest:#e2e2e2;}
+*{box-sizing:border-box}
+body{margin:0;font-family:"Hiragino Kaku Gothic ProN","Yu Gothic","Meiryo",sans-serif;color:var(--ink);line-height:1.7;background:#fff;-webkit-text-size-adjust:100%}
+main{max-width:980px;margin:0 auto;padding:28px 16px 64px}
+.draft{display:inline-block;font-size:12px;color:#8a1c1c;border:1px solid #8a1c1c;padding:1px 8px;border-radius:3px;margin-bottom:8px}
+h1{font-size:clamp(20px,5vw,26px);line-height:1.4;margin:0 0 8px}
+.byline{font-size:13px;color:var(--sub);margin:0 0 16px}
+.lead{margin:0 0 20px}
+.summary{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:0 0 20px;padding:14px 16px;background:var(--band);border-left:4px solid var(--accent)}
+.summary div{font-size:12.5px;color:var(--sub)}
+.summary b{display:block;font-size:clamp(18px,4.5vw,22px);color:var(--ink);font-variant-numeric:tabular-nums;white-space:nowrap}
+.related{font-size:13.5px;margin:0 0 28px;padding:10px 14px;border:1px solid var(--line);border-radius:4px}
+.related b{margin-right:.5em}
+h2{font-size:17px;margin:36px 0 8px;padding-bottom:4px;border-bottom:2px solid var(--ink)}
+.legend{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:12.5px;color:var(--sub);margin:8px 0 12px}
+.legend span{display:inline-flex;align-items:center;gap:6px}
+.sw{display:inline-block;width:22px;height:12px;border-radius:2px}
+.sw.split{background:linear-gradient(90deg,var(--c1) 50%,var(--c2) 50%)}
+.chart{margin:0;padding:0;list-style:none}
+.chart li{display:grid;grid-template-columns:13em 1fr;gap:2px 10px;align-items:center;padding:3px 0;border-bottom:1px solid #f0f0f0}
+.chart .nm{font-size:12.5px;line-height:1.35;text-align:right}
+.chart .nm small{display:block;color:var(--sub);font-size:11.5px}
+.chart .bx{display:flex;align-items:center;gap:8px;min-width:0}
+.chart .track{position:relative;height:16px;flex:0 0 auto;border-radius:2px;overflow:hidden;width:calc((100% - 9.5em) * var(--w))}
+.chart .dug{position:absolute;left:0;top:0;bottom:0}
+.chart .val{font-size:11.5px;color:var(--sub);white-space:nowrap;font-variant-numeric:tabular-nums}
+.chart .val b{color:var(--ink);font-weight:600}
+.axis{display:grid;grid-template-columns:13em 1fr;gap:10px;font-size:11px;color:var(--sub);margin-top:4px}
+.axis .ticks{position:relative;height:16px}
+.axis .ticks span{position:absolute;transform:translateX(-50%);left:calc((100% - 9.5em) * var(--t))}
+.m-山岳 .track{background:var(--m-rest)} .m-山岳 .dug{background:var(--m-dug)}
+.m-シールド .track{background:var(--s-rest)} .m-シールド .dug{background:var(--s-dug)}
+.m-未確認 .track{background:var(--u-rest)} .m-未確認 .dug{background:var(--u-dug)}
+.tblnote{font-size:12.5px;color:var(--sub);margin:4px 0 8px}
+table{border-collapse:collapse;width:100%;font-size:13px}
+thead th{position:sticky;top:0;background:#fff;text-align:left;font-weight:600;padding:8px 6px;border-bottom:1px solid var(--ink);vertical-align:bottom;z-index:1}
+tbody th,tbody td{padding:8px 6px;border-bottom:1px solid var(--line);vertical-align:top;text-align:left;font-weight:normal}
+@media (min-width:641px){
+ tbody th{min-width:calc(10em + 12px)}
+ td.kk,td[data-l="工法"]{white-space:nowrap}
+}
+.n{text-align:right!important;white-space:nowrap;font-variant-numeric:tabular-nums}
+.src{font-size:12px;min-width:15em}
+.src .item{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 6px;margin-bottom:4px}
+.src .lbl{color:var(--sub);white-space:nowrap}
+.src .pg{color:var(--sub)}
+button.cp{font:inherit;font-size:11.5px;line-height:1.4;padding:1px 8px;border:1px solid #9aa9b8;border-radius:3px;background:#f4f7fa;color:var(--accent);cursor:pointer;white-space:nowrap}
+button.cp:hover{background:#e6eef6}
+button.cp.done{background:#e9f4ea;border-color:#7fae84;color:#2f6b35}
+tr.total th,tr.total td{font-weight:600;border-top:2px solid var(--ink);border-bottom:2px solid var(--ink);background:var(--band)}
+.dl{font-size:13.5px;margin:12px 0 0}
+ol.notes{padding-left:1.4em;font-size:13.5px}
+ol.notes li{margin-bottom:8px;overflow-wrap:anywhere}
+.foot{margin-top:20px;font-size:12.5px;color:var(--sub)}
+.credit{margin-top:6px;font-size:12.5px}
+@media (max-width:640px){
+ .summary{grid-template-columns:repeat(2,1fr)}
+ .chart li,.axis{grid-template-columns:1fr}
+ .chart .nm{text-align:left}
+ .chart .nm small{display:inline;margin-left:.4em}
+ .axis>span:first-child{display:none}
+ .chart li{position:relative}
+ .chart .val{position:absolute;right:0;top:3px}
+ .chart .track{width:calc(100% * var(--w))}
+ .axis .ticks span{left:calc(100% * var(--t))}
+ .axis .ticks span:last-child{transform:translateX(-100%)}
+ thead{display:none}
+ table,tbody,tr,th,td{display:block;width:100%}
+ tbody tr{padding:10px 0;border-bottom:1px solid var(--line)}
+ tbody th,tbody td{border:0;padding:1px 0}
+ tbody th{font-weight:600;font-size:14px}
+ tbody td[data-l]{display:flex;justify-content:space-between;gap:12px}
+ tbody td[data-l]::before{content:attr(data-l);color:var(--sub);font-size:12px}
+ td.kk{color:var(--sub);font-size:12.5px}
+ td.src{margin-top:6px;padding-top:6px;border-top:1px dashed var(--line)}
+ tr.total{padding:10px 8px}
+ tr.total td.kk,tr.total td.src{display:none}
+}
+</style>
+</head>
+<body>
+<main>
+<h1>リニア中央新幹線 41区間のトンネル<br>2026年3月末までに掘った長さ</h1>
+<p class="byline">小松英輝／2026年12月7日公開</p>
+<p class="lead">東京・品川―名古屋間のトンネルのうち、試験走行で使われている山梨県の区間と、今年3月時点で工事の契約がなく正確な長さが分からない区間を除いた41区間について、区間の長さと、2026年3月末までに掘った長さを、JR東海の資料をもとにまとめました。各行の出典は、ボタンを押すとURLをコピーできます。</p>
+<div class="summary">
+<div>対象<b>41区間</b></div>
+<div>区間の長さの合計<b>207,760 m</b></div>
+<div>3月末までに掘った長さ<b>52,450 m</b></div>
+<div>掘った割合<b>25%</b></div>
+</div>
+<p class="related"><b>関連記事</b>〓（記事の公開後にリンクを入れる）</p>
+
+<h2>区間の長さと掘った長さ</h2>
+<div class="legend">
+<span><i class="sw split" style="--c1:var(--m-dug);--c2:var(--m-rest)"></i>山岳トンネル（濃い色＝掘った長さ）</span>
+<span><i class="sw split" style="--c1:var(--s-dug);--c2:var(--s-rest)"></i>シールド工法</span>
+<span>数字は 掘った長さ／<b style="color:var(--ink);font-weight:600">区間の長さ</b>（m）</span>
+</div>
+<ul class="chart" id="chart"></ul>
+<div class="axis"><span></span><div class="ticks" id="ticks"></div></div>
+
+<h2>区間ごとの数字と出典</h2>
+<p class="tblnote">並びは品川側から名古屋側の順。「URLをコピー」を押すと、出典のPDFの該当ページのURLがコピーされます。</p>
+<table>
+<thead><tr><th>トンネル名</th><th>工区名</th><th>工法</th><th class="n">区間の長さ<br>(m)</th><th class="n">掘った長さ<br>(m)</th><th class="n">掘った<br>割合</th><th>出典</th></tr></thead>
+<tbody id="rows"></tbody>
+</table>
+<p class="dl">表のデータ（CSV、出典のURLとページ付き）：<a href="リニア_41区間_本坑延長と2026年3月末掘削延長_ページ付き_1204.csv" download>ダウンロード</a></p>
+
+<h2>注</h2>
+<ol class="notes">
+<li>出典のURLは、リンクを張らずにコピーできる形で示しています。JR東海はウェブサイトの利用条件で、同社のサイトへリンクを張る場合はトップページ（ https://jr-central.co.jp/ ）に張るよう求めており、これに従いました。利用条件は、同社サイトの「ＪＲ東海ウェブサイトのご利用にあたって」（ https://jr-central.co.jp/policy/ ）の「当サイトへのリンクについて」にあります。URLは2026年12月4日時点のものです。</li>
+<li>第二首都圏トンネルの区間の長さ（約3.6キロ）は、JR東海の公表資料に記載がないため、JR東海が2026年9月1日に発表した内容を伝えた報道の値を使いました。</li>
+</ol>
+<p class="foot">信濃毎日新聞・朝日新聞の調べ。割合は小数点以下を四捨五入。</p>
+<p class="credit">データ収集・制作：小松英輝</p>
+</main>
+<script>
+const D=[{"t":"第一首都圏トンネル","k":"北品川工区","m":"シールド","len":9200,"dug":500,"pct":"5","du":["https://company.jr-central.co.jp/chuoshinkansen/efforts/tokyo/_pdf/nenjihoukoku_r07.pdf#page=107"],"dp":"参考資料1 p.参1-1（PDFの107ページ目）","lu":["https://company.jr-central.co.jp/chuoshinkansen/efforts/tokyo/_pdf/no1-metropolitan_environmental_protection_kitashinagawa-2.pdf#page=3"],"lp":"p.2（PDFの3ページ目）"},{"t":"第一首都圏トンネル","k":"梶ヶ谷工区","m":"シールド","len":11800,"dug":4600,"pct":"39","du":["https://company.jr-central.co.jp/chuoshinkansen/efforts/kanagawa/_pdf/nenjihoukoku_r07.pdf#page=236"],"dp":"参考資料1 p.参1-1（PDFの236ページ目）","lu":["https://company.jr-central.co.jp/chuoshinkansen/efforts/kanagawa/_pdf/1stcapitalarea_tunnel_kajigaya-02.pdf#page=3"],"lp":"p.2 2-1 工事の概要（PDFの3ページ目）"},{"t":"第一首都圏トンネル","k":"東百合丘工区","m":"シールド","len":4200,"dug":2200,"pct":"52","du":["https://company.jr-central.co.jp/chuoshinkansen/efforts/kanagawa/_pdf/nenjihoukoku_r07.pdf#page=236"],"dp":"参考資料1 p.参1-1（PDFの236ページ目）","lu":["https://company.jr-central.co.jp/chuoshinkansen/efforts/kanagawa/_pdf/1stcapitalarea_tunnel_east-yurigaoka-03.pdf#page=3"],"lp":"p.2 2-1 工事の概要（PDFの3ページ目）"},{"t":"第一首都圏トンネル","k":"小野路工区","m":"シールド","len":12000,"dug":710,"pct":"6","du":["https://company.jr-central.co.jp/chuoshinkansen/efforts/tokyo/_pdf/nenjihoukoku_r07.pdf#page=107"],"dp":"参考資料1 p.参1-1（PDFの107ページ目）","lu":["https://company.jr-central.co.jp/chuoshinkansen/efforts/tokyo/_pdf/no1-metropolitan_environmental_protection_onoji-2.pdf#page=3"],"lp":"p.2 2-1 工事の概要（PDFの3ページ目）"},{"t":"第二首都圏トンネル","k":"―","m":"シールド","len":3600,"dug":0,"pct":"0","du":["https://company.jr-central.co.jp/chuoshinkansen/efforts/kanagawa/_pdf/nenjihoukoku_r07.pdf#page=8"],"dp":"p.1-2-2 表1-2-1 工事の実施状況（PDFの8ページ目）","lu":[],"lp":"JR東海の公表資料に記載なし。JR東海が2026年9月1日に発表した内容を伝えた朝日新聞の報道（2026年9月3日）による"},{"t":"津久井トンネル","k":"東工区","m":"山岳","len":3400,"dug":880,"pct":"26","du":["https://company.jr-central.co.jp/chuoshinkansen/efforts/kanagawa/_pdf/nenjihoukoku_r07.pdf#page=236"],"dp":"参考資料1 p.参1-1（PDFの236ページ目）","lu":["https://company.jr-central.co.jp/chuoshinkansen/efforts/kanagawa/_pdf/tsukui_tunnel_east_sagamiriver.pdf#page=3"],"lp":"p.2（PDFの3ページ目）"},{"t":"津久井トンネル","k":"西工区","m":"山岳","len":2900,"dug":580,"pct":"20","du":["https://company.jr-central.co.jp/chuoshinkansen/efforts/kanagawa/_pdf/nenjihoukoku_r07.pdf#page=236"],"dp":"参考資料1 p.参1-1（PDFの236ページ目）","lu":["https://company.jr-central.co.jp/chuoshinkansen/efforts/kanagawa/_pdf/tsukui_tunnel.pdf#page=3"],"lp":"p.2（PDFの3ページ目）"},{"t":"藤野トンネル","k":"新戸工区","m":"山岳","len":4600,"dug":0,"pct":"0","du":["https://company.jr-central.co.jp/chuoshinkansen/efforts/kanagawa/_pdf/nenjihoukoku_r07.pdf#page=236"],"dp":"参考資料1 p.参1-1（PDFの236ページ目）","lu":["https://company.jr-central.co.jp/chuoshinkansen/efforts/kanagawa/_pdf/fujino-tunnel_shindo-exit.pdf#page=4"],"lp":"p.3 図2-1（PDFの4ページ目）"},{"t":"藤野トンネル","k":"大洞工区","m":"山岳","len":5900,"dug":1800,"pct":"31","du":["https://company.jr-central.co.jp/chuoshinkansen/efforts/kanagawa/_pdf/nenjihoukoku_r07.pdf#page=236"],"dp":"参考資料1 p.参1-1（PDFの236ページ目）","lu":["https://company.jr-central.co.jp/chuoshinkansen/efforts/kanagawa/_pdf/fujino-tunnel_ohbora-exit.pdf#page=3"],"lp":"p.2（PDFの3ページ目）"},{"t":"第一南巨摩トンネル","k":"―","m":"山岳","len":700,"dug":700,"pct":"100","du":["https://company.jr-central.co.jp/chuoshinkansen/efforts/yamanashi/_pdf/nenjihoukoku_r07.pdf#page=442"],"dp":"参考資料4 p.参4-1（PDFの442ページ目）","lu":["https://company.jr-central.co.jp/chuoshinkansen/efforts/yamanashi/_pdf/nenjihoukoku_r07.pdf#page=442"],"lp":"参考資料4 p.参4-1（PDFの442ページ目）"},{"t":"第二南巨摩トンネル","k":"―","m":"山岳","len":90,"dug":null,"pct":"―","du":["https://company.jr-central.co.jp/chuoshinkansen/efforts/yamanashi/_pdf/nenjihoukoku_r07.pdf#page=442"],"dp":"参考資料4 p.参4-1（PDFの442ページ目）","lu":["https://company.jr-central.co.jp/chuoshinkansen/efforts/yamanashi/_pdf/3rd_south_koma_tunnel.pdf#page=5"],"lp":"p.2（PDFの5ページ目）"},{"t":"第三南巨摩トンネル","k":"―","m":"山岳","len":2500,"dug":0,"pct":"0","du":["https://company.jr-central.co.jp/chuoshinkansen/efforts/yamanashi/_pdf/nenjihoukoku_r07.pdf#page=442"],"dp":"参考資料4 p.参4-1（PDFの442ページ目）","lu":["https://company.jr-central.co.jp/chuoshinkansen/efforts/yamanashi/_pdf/3rd_south_koma_tunnel.pdf#page=5"],"lp":"p.2（PDFの5ページ目）"},{"t":"第四南巨摩トンネル","k":"東工区","m":"山岳","len":6000,"dug":2700,"pct":"45","du":["https://company.jr-central.co.jp/chuoshinkansen/efforts/yamanashi/_pdf/nenjihoukoku_r07.pdf#page=442"],"dp":"参考資料4 p.参4-1（PDFの442ページ目）","lu":["https://company.jr-central.co.jp/chuoshinkansen/efforts/yamanashi/_pdf/4th_south_koma_tunnel_east.pdf#page=5"],"lp":"p.2（PDFの5ページ目）"},{"t":"第四南巨摩トンネル","k":"西工区","m":"山岳","len":2600,"dug":1400,"pct":"54","du":["https://company.jr-central.co.jp/chuoshinkansen/efforts/yamanashi/_pdf/nenjihoukoku_r07.pdf#page=442"],"dp":"参考資料4 p.参4-1（PDFの442ページ目）","lu":["https://company.jr-central.co.jp/chuoshinkansen/efforts/yamanashi/_pdf/4th_south_koma_tunnel.pdf#page=4"],"lp":"p.3（PDFの4ページ目）"},{"t":"南アルプストンネル","k":"山梨工区","m":"山岳","len":7700,"dug":3200,"pct":"42","du":["https://company.jr-central.co.jp/chuoshinkansen/efforts/yamanashi/_pdf/nenjihoukoku_r07.pdf#page=442"],"dp":"参考資料4 p.参4-1（PDFの442ページ目）","lu":["https://company.jr-central.co.jp/chuoshinkansen/efforts/yamanashi/_pdf/tunnel.pdf#page=3"],"lp":"p.2（PDFの3ページ目）"},{"t":"南アルプストンネル","k":"静岡工区","m":"山岳","len":8900,"dug":0,"pct":"0","du":["https://company.jr-central.co.jp/chuoshinkansen/efforts/shizuoka/_pdf/post-survey-report_202605-01.pdf#page=5"],"dp":"まえがき（PDFの5ページ目）","lu":["https://company.jr-central.co.jp/chuoshinkansen/efforts/shizuoka/environment/_pdf/ooigawa-pamphlet.pdf#page=6"],"lp":"p.5（PDFの6ページ目）"},{"t":"南アルプストンネル","k":"長野工区","m":"山岳","len":8400,"dug":2900,"pct":"35","du":["https://company.jr-central.co.jp/chuoshinkansen/efforts/nagano/_pdf/nenjihoukoku_r07.pdf#page=489"],"dp":"参考資料1 p.参1-1（PDFの489ページ目）","lu":["https://company.jr-central.co.jp/chuoshinkansen/efforts/nagano/_pdf/tunnel_nagano.pdf#page=6"],"lp":"p.2（PDFの6ページ目）"},{"t":"伊那山地トンネル","k":"青木川工区","m":"山岳","len":3600,"dug":1500,"pct":"42","du":["https://company.jr-central.co.jp/chuoshinkansen/efforts/nagano/_pdf/nenjihoukoku_r07.pdf#page=489"],"dp":"参考資料1 p.参1-1（PDFの489ページ目）","lu":["https://company.jr-central.co.jp/chuoshinkansen/efforts/nagano/_pdf/tunnel_aokigawa.pdf#page=5"],"lp":"p.1（PDFの5ページ目）"},{"t":"伊那山地トンネル","k":"坂島工区","m":"山岳","len":5100,"dug":340,"pct":"7","du":["https://company.jr-central.co.jp/chuoshinkansen/efforts/nagano/_pdf/nenjihoukoku_r07.pdf#page=489"],"dp":"参考資料1 p.参1-1（PDFの489ページ目）","lu":["https://company.jr-central.co.jp/chuoshinkansen/efforts/nagano/_pdf/tunnel_sakashima.pdf#page=5"],"lp":"p.1（PDFの5ページ目）"},{"t":"伊那山地トンネル","k":"戸中・壬生沢工区","m":"山岳","len":6600,"dug":3150,"pct":"48","du":["https://company.jr-central.co.jp/chuoshinkansen/efforts/nagano/_pdf/nenjihoukoku_r07.pdf#page=489","https://company.jr-central.co.jp/chuoshinkansen/efforts/nagano/_pdf/nenjihoukoku_r06.pdf#page=503"],"dp":"参考資料1 p.参1-1（PDFの489ページ目）。品川方の約2,700mは2024年度版（R6）参考資料1 p.参1-1（PDFの503ページ目）","lu":["https://company.jr-central.co.jp/chuoshinkansen/efforts/nagano/_pdf/tunnel_tochu-mibusawa02.pdf#page=7"],"lp":"p.3 図2-1（PDFの7ページ目）"},{"t":"阿島（阿島北高架橋ほかのトンネル部）","k":"―","m":"山岳","len":170,"dug":0,"pct":"0","du":["https://company.jr-central.co.jp/chuoshinkansen/efforts/nagano/_pdf/nenjihoukoku_r07.pdf#page=489"],"dp":"参考資料1 p.参1-1（PDFの489ページ目）","lu":["https://company.jr-central.co.jp/chuoshinkansen/efforts/nagano/_pdf/ajimakita-bridge.pdf#page=5"],"lp":"p.1（PDFの5ページ目）"},{"t":"風越山トンネル","k":"上郷工区","m":"シールド","len":3300,"dug":0,"pct":"0","du":["https://company.jr-central.co.jp/chuoshinkansen/efforts/nagano/_pdf/nenjihoukoku_r07.pdf#page=489"],"dp":"参考資料1 p.参1-1（PDFの489ページ目）","lu":["https://company.jr-central.co.jp/chuoshinkansen/efforts/nagano/_pdf/tunnel_kazakoshiyama-2.pdf#page=6"],"lp":"p.2（PDFの6ページ目）"},{"t":"風越山トンネル","k":"黒田工区","m":"山岳","len":2300,"dug":0,"pct":"0","du":["https://company.jr-central.co.jp/chuoshinkansen/efforts/nagano/_pdf/nenjihoukoku_r07.pdf#page=489"],"dp":"参考資料1 p.参1-1（PDFの489ページ目）","lu":["https://company.jr-central.co.jp/chuoshinkansen/efforts/nagano/_pdf/tunnel_kazakoshiyama.pdf#page=5"],"lp":"p.1（PDFの5ページ目）"},{"t":"中央アルプストンネル","k":"松川工区","m":"山岳","len":4900,"dug":2200,"pct":"45","du":["https://company.jr-central.co.jp/chuoshinkansen/efforts/nagano/_pdf/nenjihoukoku_r07.pdf#page=489"],"dp":"参考資料1 p.参1-1（PDFの489ページ目）","lu":["https://company.jr-central.co.jp/chuoshinkansen/efforts/nagano/_pdf/tunnel_matsukawa.pdf#page=5"],"lp":"p.1 図2-1（PDFの5ページ目）"},{"t":"中央アルプストンネル","k":"萩の平・広瀬工区","m":"山岳","len":7200,"dug":0,"pct":"0","du":["https://company.jr-central.co.jp/chuoshinkansen/efforts/nagano/_pdf/nenjihoukoku_r07.pdf#page=489"],"dp":"参考資料1 p.参1-1（PDFの489ページ目）","lu":["https://company.jr-central.co.jp/chuoshinkansen/efforts/nagano/_pdf/tunnel_haginodaira.pdf#page=5","https://company.jr-central.co.jp/chuoshinkansen/efforts/nagano/_pdf/tunnel_hirose.pdf#page=5"],"lp":"萩の平 p.1（PDFの5ページ目）約3.9km＋広瀬 p.1（PDFの5ページ目）約3.3kmの合計"},{"t":"中央アルプストンネル","k":"尾越工区","m":"山岳","len":6500,"dug":800,"pct":"12","du":["https://company.jr-central.co.jp/chuoshinkansen/efforts/nagano/_pdf/nenjihoukoku_r07.pdf#page=489"],"dp":"参考資料1 p.参1-1（PDFの489ページ目）","lu":["https://company.jr-central.co.jp/chuoshinkansen/efforts/nagano/_pdf/okoshi.pdf#page=6"],"lp":"p.2（PDFの6ページ目）"},{"t":"中央アルプストンネル","k":"山口工区","m":"山岳","len":4700,"dug":3050,"pct":"65","du":["https://company.jr-central.co.jp/chuoshinkansen/efforts/nagano/_pdf/nenjihoukoku_r07.pdf#page=517"],"dp":"参考資料3 3-1（PDFの517ページ目）","lu":["https://company.jr-central.co.jp/chuoshinkansen/efforts/gifu/_pdf/central-alps-tunnel01-2.pdf#page=6"],"lp":"p.2-2（PDFの6ページ目）"},{"t":"瀬戸トンネル","k":"―","m":"山岳","len":4400,"dug":1750,"pct":"40","du":["https://company.jr-central.co.jp/chuoshinkansen/efforts/gifu/_pdf/nenjihoukoku_r07.pdf#page=457"],"dp":"参考資料1 p.参1-1（PDFの457ページ目）","lu":["https://company.jr-central.co.jp/chuoshinkansen/efforts/gifu/_pdf/seto-tunnel.pdf#page=5"],"lp":"p.2-1（PDFの5ページ目）"},{"t":"駒場トンネル","k":"―","m":"山岳","len":4700,"dug":700,"pct":"15","du":["https://company.jr-central.co.jp/chuoshinkansen/efforts/gifu/_pdf/nenjihoukoku_r07.pdf#page=457"],"dp":"参考資料1 p.参1-1（PDFの457ページ目）","lu":["https://company.jr-central.co.jp/chuoshinkansen/efforts/gifu/_pdf/komanba-tunnel-2.pdf#page=5"],"lp":"p.2-1（PDFの5ページ目）"},{"t":"第二大井トンネル","k":"―","m":"山岳・開削","len":1600,"dug":0,"pct":"0","du":["https://company.jr-central.co.jp/chuoshinkansen/efforts/gifu/_pdf/nenjihoukoku_r07.pdf#page=457"],"dp":"参考資料1 p.参1-1（PDFの457ページ目）","lu":["https://company.jr-central.co.jp/chuoshinkansen/efforts/gifu/_pdf/second-ooi-tunnel.pdf#page=5"],"lp":"p.2-1（PDFの5ページ目）。山岳工法の区間約1,110mと開削工法の区間（品川方約110m・名古屋方約380m）の合計"},{"t":"長島トンネル","k":"―","m":"山岳","len":5900,"dug":2600,"pct":"44","du":["https://company.jr-central.co.jp/chuoshinkansen/efforts/gifu/_pdf/nenjihoukoku_r07.pdf#page=457"],"dp":"参考資料1 p.参1-1（PDFの457ページ目）","lu":["https://company.jr-central.co.jp/chuoshinkansen/efforts/gifu/_pdf/osashima-tunnel.pdf#page=5"],"lp":"p.2-1（PDFの5ページ目）"},{"t":"日吉トンネル","k":"武並工区","m":"山岳","len":3700,"dug":60,"pct":"2","du":["https://company.jr-central.co.jp/chuoshinkansen/efforts/gifu/_pdf/nenjihoukoku_r07.pdf#page=457"],"dp":"参考資料1 p.参1-1（PDFの457ページ目）","lu":["https://company.jr-central.co.jp/chuoshinkansen/efforts/gifu/_pdf/hiyoshi-tunnel-takenami-2.pdf#page=5"],"lp":"p.2-1（PDFの5ページ目）"},{"t":"日吉トンネル","k":"南垣外工区","m":"山岳","len":7400,"dug":6900,"pct":"93","du":["https://company.jr-central.co.jp/chuoshinkansen/efforts/gifu/_pdf/nenjihoukoku_r07.pdf#page=457"],"dp":"参考資料1 p.参1-1（PDFの457ページ目）","lu":["https://company.jr-central.co.jp/chuoshinkansen/efforts/gifu/_pdf/hiyoshi-tunnel.pdf#page=5"],"lp":"p.2-1（PDFの5ページ目）"},{"t":"日吉トンネル","k":"美佐野工区","m":"山岳","len":3400,"dug":0,"pct":"0","du":["https://company.jr-central.co.jp/chuoshinkansen/efforts/gifu/_pdf/nenjihoukoku_r07.pdf#page=457"],"dp":"参考資料1 p.参1-1（PDFの457ページ目）","lu":["https://company.jr-central.co.jp/chuoshinkansen/efforts/gifu/_pdf/mizano-tunnel.pdf#page=5"],"lp":"p.2-1（PDFの5ページ目）"},{"t":"美佐野トンネル","k":"―","m":"山岳","len":3300,"dug":0,"pct":"0","du":["https://company.jr-central.co.jp/chuoshinkansen/efforts/gifu/_pdf/nenjihoukoku_r07.pdf#page=457"],"dp":"参考資料1 p.参1-1（PDFの457ページ目）","lu":["https://company.jr-central.co.jp/chuoshinkansen/efforts/gifu/_pdf/mizano-tunnel.pdf#page=5"],"lp":"p.2-1（PDFの5ページ目）"},{"t":"第一中京圏トンネル","k":"大森工区","m":"山岳","len":4900,"dug":1500,"pct":"31","du":["https://company.jr-central.co.jp/chuoshinkansen/efforts/gifu/_pdf/nenjihoukoku_r07.pdf#page=457"],"dp":"参考資料1 p.参1-1（PDFの457ページ目）","lu":["https://company.jr-central.co.jp/chuoshinkansen/efforts/gifu/_pdf/dai-ichi-chukyoken-tunnel02.pdf#page=5"],"lp":"p.2-1（PDFの5ページ目）"},{"t":"第一中京圏トンネル","k":"大針工区","m":"山岳","len":5000,"dug":600,"pct":"12","du":["https://company.jr-central.co.jp/chuoshinkansen/efforts/gifu/_pdf/nenjihoukoku_r07.pdf#page=457"],"dp":"参考資料1 p.参1-1（PDFの457ページ目）","lu":["https://company.jr-central.co.jp/chuoshinkansen/efforts/gifu/_pdf/dai-ichi-chukyoken-tunnel03.pdf#page=6"],"lp":"p.2-1（PDFの6ページ目）"},{"t":"第一中京圏トンネル","k":"西尾工区","m":"山岳","len":4700,"dug":3600,"pct":"77","du":["https://company.jr-central.co.jp/chuoshinkansen/efforts/aichi/_pdf/nenjihoukoku_r07.pdf#page=113"],"dp":"参考資料1 p.参1-1（PDFの113ページ目）","lu":["https://company.jr-central.co.jp/chuoshinkansen/efforts/aichi/_pdf/chukyo-saio-tunnel02.pdf#page=5"],"lp":"p.1（PDFの5ページ目）"},{"t":"第一中京圏トンネル","k":"坂下東工区","m":"シールド","len":2200,"dug":null,"pct":"―","du":["https://company.jr-central.co.jp/chuoshinkansen/efforts/aichi/_pdf/nenjihoukoku_r07.pdf#page=113"],"dp":"参考資料1 p.参1-1（PDFの113ページ目）","lu":["https://www.mlit.go.jp/tec/content/001429084.pdf#page=7"],"lp":"p.7「中部圏のトンネル工事」（PDFの7ページ目）"},{"t":"第一中京圏トンネル","k":"坂下西工区","m":"シールド","len":10100,"dug":850,"pct":"8","du":["https://company.jr-central.co.jp/chuoshinkansen/efforts/aichi/_pdf/nenjihoukoku_r07.pdf#page=113"],"dp":"参考資料1 p.参1-1（PDFの113ページ目）","lu":["https://company.jr-central.co.jp/chuoshinkansen/efforts/aichi/_pdf/n01-chukyo-tunnel_sakashita-nishi02.pdf#page=3"],"lp":"p.2（PDFの3ページ目）"},{"t":"第一中京圏トンネル","k":"名城工区","m":"シールド","len":7600,"dug":680,"pct":"9","du":["https://company.jr-central.co.jp/chuoshinkansen/efforts/aichi/_pdf/nenjihoukoku_r07.pdf#page=113"],"dp":"参考資料1 p.参1-1（PDFの113ページ目）","lu":["https://company.jr-central.co.jp/chuoshinkansen/efforts/aichi/_pdf/n01-chukyo-tunnel_meijo-2.pdf#page=3"],"lp":"p.2（PDFの3ページ目）"}];
+const MAX=12000, fmt=n=>n.toLocaleString('ja-JP');
+const grp=m=>m.startsWith('シールド')?'シールド':(m.startsWith('山岳')?'山岳':'未確認');
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+// グラフ
+const chart=document.getElementById('chart');
+chart.innerHTML=D.map(r=>{
+  const w=r.len/MAX*100, dw=r.dug==null?0:r.dug/r.len*100;
+  const v=r.dug==null?`記載なし／<b>${fmt(r.len)}</b> m`:`${fmt(r.dug)}／<b>${fmt(r.len)}</b> m`;
+  return `<li class="m-${grp(r.m)}"><div class="nm">${esc(r.t)}${r.k!=='―'?`<small>${esc(r.k)}</small>`:''}</div>`+
+   `<div class="bx"><div class="track" style="--w:${w/100}"><div class="dug" style="width:${dw}%"></div></div><span class="val">${v}</span></div></li>`;
+}).join('');
+document.getElementById('ticks').innerHTML=[0,3000,6000,9000,12000].map(t=>`<span style="--t:${t/MAX}">${t/1000}${t?'':''}${t===12000?'km':''}</span>`).join('');
+// 表
+const srcItem=(lbl,urls,pg)=>`<div class="item"><span class="lbl">${lbl}</span>`+
+  (urls.length?urls.map((u,i)=>`<button type="button" class="cp" data-u="${esc(u)}" title="${esc(u)}">URLをコピー${urls.length>1?'（'+'①②③'[i]+'）':''}</button>`).join(''):'')+
+  `<span class="pg">${esc(pg)}</span></div>`;
+const rows=document.getElementById('rows');
+rows.innerHTML=D.map(r=>`<tr><th scope="row">${esc(r.t)}</th><td class="kk">${r.k!=='―'?esc(r.k):''}</td><td data-l="工法">${esc(r.m)}</td>`+
+ `<td class="n" data-l="区間の長さ">${fmt(r.len)} m</td><td class="n" data-l="掘った長さ">${r.dug==null?'記載なし':fmt(r.dug)+' m'}</td><td class="n" data-l="掘った割合">${/^\d+$/.test(r.pct)?r.pct+'%':esc(r.pct)}</td>`+
+ `<td class="src">${srcItem('掘った長さ',r.du,r.dp)}${srcItem('区間の長さ',r.lu,r.lp)}</td></tr>`).join('')+
+ `<tr class="total"><th scope="row">合計（41区間）</th><td class="kk"></td><td></td><td class="n" data-l="区間の長さ">207,760 m</td><td class="n" data-l="掘った長さ">52,450 m</td><td class="n" data-l="掘った割合">25%</td><td class="src"></td></tr>`;
+// コピー
+function copyText(t){
+  if(navigator.clipboard&&window.isSecureContext)return navigator.clipboard.writeText(t);
+  const a=document.createElement('textarea');a.value=t;a.style.position='fixed';a.style.opacity='0';document.body.appendChild(a);a.select();
+  try{document.execCommand('copy')}finally{a.remove()}return Promise.resolve();
+}
+rows.addEventListener('click',e=>{
+  const b=e.target.closest('button.cp');if(!b)return;
+  const old=b.textContent;
+  copyText(b.dataset.u).then(()=>{b.textContent='コピーしました';b.classList.add('done');setTimeout(()=>{b.textContent=old;b.classList.remove('done')},1600)});
+});
+</script>
+</body>
+</html>
